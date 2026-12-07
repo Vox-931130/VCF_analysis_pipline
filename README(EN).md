@@ -46,7 +46,7 @@ Project_Root/
 │   ├── vcf_summary_report.tsv        #          Cross-sample summary table of variant counts, rates & impacts
 │   └── universal_genome_heatmap.html #          Interactive multi-sample variant density & gene track heatmap
 ├── 05_Code/                          # [Scripts] Core automated pipeline scripts
-│   ├── main.sh (or main_2.sh)        #          Master controller script
+│   ├── main.sh                       #          Master controller script
 │   ├── contig.sh                     #          Global directory paths & analysis parameters configuration
 │   ├── env_check.sh                  #          Environment, tool, Python package & input validation script
 │   ├── gff_annotate.sh               #          GFF3 CDS viral protein coordinate tagging module
@@ -99,7 +99,7 @@ All directory paths and analysis parameters are centrally managed in `05_Code/co
 Run the master script from the project root directory (use `main.sh` or `main_2.sh` depending on your filename):
 
 ```bash
-bash 05_Code/main_2.sh
+bash 05_Code/main.sh
 ```
 
 > **💡 Troubleshooting Tip**: If the pipeline encounters an error and exits prematurely, `.tmp_vcf_pipeline/` is preserved for inspection, and detailed error messages are recorded in `06_Record/pipeline_execution.log`.
