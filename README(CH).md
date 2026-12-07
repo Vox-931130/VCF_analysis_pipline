@@ -46,7 +46,7 @@ Project_Root/
 │   ├── vcf_summary_report.tsv      #        跨樣本變異位點數、Variant Rate 與影響等級總表
 │   └── universal_genome_heatmap.html #      跨樣本基因組變異密度與基因結構互動熱圖
 ├── 05_Code/                        # [程式] 核心自動化管線腳本
-│   ├── main.sh (或 main_2.sh)      #        主控執行腳本
+│   ├── main.sh                     #        主控執行腳本
 │   ├── contig.sh                   #        全域目錄路徑與分析參數設定檔
 │   ├── env_check.sh                #        環境、工具、Python 套件與輸入資料檢查腳本
 │   ├── gff_annotate.sh             #        GFF3 CDS 病毒蛋白座標標記模組
@@ -97,7 +97,7 @@ pip install numpy pandas plotly
 ### 步驟 2：啟動自動化分析主程式
 在專案根目錄下執行主控腳本（請依實際檔名執行 `main.sh` 或 `main_2.sh`）：
 ```bash
-bash 05_Code/main_2.sh
+bash 05_Code/main.sh
 ```
 > **💡 除錯提示**：若管線在執行中途發生錯誤而中斷，系統會自動保留 `.tmp_vcf_pipeline/` 暫存目錄，並將詳細錯誤訊息寫入 `06_Record/pipeline_execution.log` 供排查。
 
@@ -118,7 +118,7 @@ bash 05_Code/main_2.sh
 
 | 腳本名稱 | 功能定位 | 單獨呼叫語法範例 |
 | :--- | :--- | :--- |
-| `main_2.sh` | 主控管線，串接環境檢查、註解、統計與繪圖全流程 | `bash 05_Code/main_2.sh` |
+| `main.sh` | 主控管線，串接環境檢查、註解、統計與繪圖全流程 | `bash 05_Code/main_2.sh` |
 | `contig.sh` | 集中管理目錄路徑、日誌路徑與分析參數變數 | 由其他腳本透過 `source` 載入 |
 | `record.sh` | 提供格式化日誌輸出 (`log_message`、`log_section`) | 由其他腳本透過 `source` 載入 |
 | `env_check.sh` | 檢查系統指令、Python 套件、SnpEff 與輸入檔案 | `bash 05_Code/env_check.sh` |
